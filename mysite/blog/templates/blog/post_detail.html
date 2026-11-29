@@ -7,6 +7,8 @@
 
     <p>
         <small>Создано: {{ post.created_at|date:"d.m.Y H:i" }}</small>
+        <br><small>Автор: {{ post.author.username|default:post.legacy_author|default:"(аноним)" }}</small>
+        {% if not post.is_published %}<br><small>Черновик</small>{% endif %}
         {% if post.updated_at and post.updated_at != post.created_at %}
             <br><small>Обновлено: {{ post.updated_at|date:"d.m.Y H:i" }}</small>
         {% endif %}
@@ -22,7 +24,7 @@
         <ul>
             {% for comment in comments %}
                 <li>
-                    <strong>{{ comment.author }}</strong>, 
+                    <strong>{{ comment.author.username|default:comment.legacy_author|default:"Гость" }}</strong>,
                     <small>{{ comment.created_at|date:"d.m.Y H:i" }}</small><br>
                     {{ comment.text }}
                 </li>
@@ -34,11 +36,15 @@
 
     <hr>
     <h3>Оставить комментарий</h3>
+    {% if request.user.is_authenticated %}
     <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button type="submit">Отправить</button>
     </form>
+    {% else %}
+        <p><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Войдите</a>, чтобы оставить комментарий.</p>
+    {% endif %}
 
 
     
@@ -54,8 +60,12 @@
 
 
     <p>
-        <a href="{% url 'post_list' %}">← К списку постов</a> |
+        <a href="{% url 'post_list' %}">← К списку постов</a>
+        {% if request.user.is_authenticated %}
+        {% if request.user == post.author or request.user.is_staff %} |
         <a href="{% url 'post_edit' slug=post.slug %}">Редактировать</a> |
         <a href="{% url 'post_delete' slug=post.slug %}" style="color: #b00;">Удалить</a>
+        {% endif %}
+        {% endif %}
     </p>
 {% endblock %}

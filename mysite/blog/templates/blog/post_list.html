@@ -13,7 +13,9 @@
         {% endif %}
     </form>
 
-    <p><a href="{% url 'post_create' %}">Создать новый пост</a></p>
+    {% if request.user.is_authenticated %}
+        <p><a href="{% url 'post_create' %}">Создать новый пост</a></p>
+    {% endif %}
 
     {% if posts %}
         <ul>

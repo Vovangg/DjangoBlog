@@ -14,4 +14,4 @@ class PostAdmin(admin.ModelAdmin):
 class CommentAdmin(admin.ModelAdmin):
     list_display = ("author", "post", "created_at")
     list_filter = ("created_at",)
-    search_fields = ("author", "text")
+    search_fields = ("author__username", "legacy_author", "text")

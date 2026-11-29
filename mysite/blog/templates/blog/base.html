@@ -11,6 +11,18 @@
     <header>
         <h1>Учебный сайт по Django</h1>
         {% include "blog/_nav.html" %}
+        <div class="auth-menu">
+            {% if request.user.is_authenticated %}
+                Привет, {{ request.user.username }} |
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit">Выйти</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Вход</a> |
+                <a href="{% url 'signup' %}">Регистрация</a>
+            {% endif %}
+        </div>
         <hr>
     </header>
 

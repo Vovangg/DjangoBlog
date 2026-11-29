@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.text import slugify
 from .models import Post, Comment
 
 
@@ -13,7 +14,21 @@ class PostForm(forms.ModelForm):
             raise forms.ValidationError("Заголовок должен быть не короче 5 символов.")
         return title
 
+    def clean_slug(self):
+        slug = self.cleaned_data.get("slug")
+        if slug:
+            return slug
+        #создаём свободный адрес, если поле slug оставлено пустым
+        base = slugify(self.cleaned_data.get("title", ""))[:180] or "post"
+        slug = base
+        number = 2
+        posts = Post.objects.exclude(pk=self.instance.pk)
+        while posts.filter(slug=slug).exists():
+            slug = f"{base}-{number}"
+            number += 1
+        return slug
+
 class CommentForm(forms.ModelForm):
     class Meta:
         model = Comment
-        fields = ["author", "text"]
+        fields = ["text"]

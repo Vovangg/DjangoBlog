@@ -8,6 +8,20 @@ body {
     line-height: 1.6;
 }
 
+.auth-menu form {
+    display: inline;
+}
+
+input, textarea, button {
+    font: inherit;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+.errorlist {
+    color: #b00;
+}
+
 header {
     border-bottom: 3px solid #460203;
     padding-bottom: 10px;

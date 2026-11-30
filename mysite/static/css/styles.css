@@ -22,6 +22,26 @@ input, textarea, button {
     color: #b00;
 }
 
+.profile-avatar {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.profile-form fieldset {
+    margin-bottom: 16px;
+    border: 1px solid #DBD8D1;
+}
+
+.profile-form label {
+    display: block;
+}
+
+.profile-form input:not([type="file"]), .profile-form textarea {
+    width: min(100%, 520px);
+}
+
 header {
     border-bottom: 3px solid #460203;
     padding-bottom: 10px;

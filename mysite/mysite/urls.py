@@ -16,6 +16,8 @@ Including another URLconf
 """
 
 from django.contrib import admin
+from django.conf import settings
+from django.conf.urls.static import static
 from django.urls import include, path
 from blog.views import (
     home, post_list, about, post_detail, post_create, post_edit, post_delete
@@ -33,3 +35,6 @@ urlpatterns = [
     path('blog/<slug:slug>/delete/', post_delete, name='post_delete'),
     path('blog/<slug:slug>/', post_detail, name='post_detail'),
 ]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

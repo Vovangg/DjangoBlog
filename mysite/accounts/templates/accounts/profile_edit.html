@@ -1,0 +1,20 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Редактирование профиля{% endblock %}
+
+{% block content %}
+    <h2>Редактирование профиля</h2>
+    <form method="post" enctype="multipart/form-data" class="profile-form">
+        {% csrf_token %}
+        <fieldset>
+            <legend>Данные пользователя</legend>
+            {{ u_form.as_p }}
+        </fieldset>
+        <fieldset>
+            <legend>Профиль</legend>
+            {{ p_form.as_p }}
+        </fieldset>
+        <button type="submit">Сохранить</button>
+    </form>
+    <p><a href="{% url 'profile' %}">Вернуться к профилю</a></p>
+{% endblock %}

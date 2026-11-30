@@ -5,3 +5,7 @@ __pycache__/
 mysite/db.sqlite3
 mysite/db.sqlite3-*
 tmp/
+mysite/media/*
+!mysite/media/avatars/
+mysite/media/avatars/*
+!mysite/media/avatars/default_avatar.png

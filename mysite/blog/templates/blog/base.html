@@ -14,6 +14,7 @@
         <div class="auth-menu">
             {% if request.user.is_authenticated %}
                 Привет, {{ request.user.username }} |
+                <a href="{% url 'profile' %}">Мой профиль</a> |
                 <form method="post" action="{% url 'logout' %}">
                     {% csrf_token %}
                     <button type="submit">Выйти</button>

@@ -1,0 +1,16 @@
+{% extends "blog/base.html" %}
+
+{% block title %}Мой профиль{% endblock %}
+
+{% block content %}
+    <h2>Профиль пользователя {{ profile_user.username }}</h2>
+    <img class="profile-avatar" src="{{ profile.avatar_url }}" alt="Аватар пользователя {{ profile_user.username }}">
+    <p><strong>Имя:</strong> {{ profile_user.get_full_name|default:"Не указано" }}</p>
+    <p><strong>Email:</strong> {{ profile_user.email|default:"Не указан" }}</p>
+    <h3>Дополнительная информация</h3>
+    <p><strong>О себе:</strong></p>
+    <div>{{ profile.bio|default:"Не указано"|linebreaks }}</div>
+    <p><strong>Город:</strong> {{ profile.location|default:"Не указан" }}</p>
+    <p><strong>Дата рождения:</strong> {{ profile.birth_date|date:"d.m.Y"|default:"Не указана" }}</p>
+    <p><a href="{% url 'profile_edit' %}">Редактировать профиль</a></p>
+{% endblock %}

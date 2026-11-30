@@ -18,13 +18,13 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import include, path
 from blog.views import (
-    home, post_list, about, post_detail, post_create, post_edit, post_delete, signup
+    home, post_list, about, post_detail, post_create, post_edit, post_delete
 )
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('accounts/signup/', signup, name='signup'),
     path('accounts/', include('django.contrib.auth.urls')),
+    path('accounts/', include('accounts.urls')),
     path('', home, name='home'),
     path('blog/', post_list, name='post_list'),
     path('about/', about, name='about'),

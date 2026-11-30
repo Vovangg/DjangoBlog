@@ -21,7 +21,7 @@ class AuthenticationTests(TestCase):
 
     def test_signup_logs_in_and_hashes_password(self):
         response = self.client.post(reverse("signup"), {
-            "username": "student11", "password1": "Study-Auth-11!2026",
+            "username": "student11", "email": "student11@example.com", "password1": "Study-Auth-11!2026",
             "password2": "Study-Auth-11!2026",
         })
         user = User.objects.get(username="student11")
@@ -37,7 +37,7 @@ class AuthenticationTests(TestCase):
             ("author", "Study-Auth-11!2026", "Study-Auth-11!2026"),
         ):
             response = self.client.post(reverse("signup"), {
-                "username": username, "password1": first, "password2": second,
+                "username": username, "email": "test@example.com", "password1": first, "password2": second,
             })
             self.assertTrue(response.context["form"].errors)
         self.assertEqual(User.objects.count(), 3)

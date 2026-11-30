@@ -10,5 +10,6 @@
         <input type="hidden" name="next" value="{{ next }}">
         <button type="submit">Войти</button>
     </form>
+    <p><a href="{% url 'password_reset' %}">Забыли пароль?</a></p>
     <p>Нет аккаунта? <a href="{% url 'signup' %}">Зарегистрироваться</a></p>
 {% endblock %}

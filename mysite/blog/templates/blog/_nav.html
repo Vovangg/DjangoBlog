@@ -1,6 +1,39 @@
-<nav>
-    <a href="{% url 'home' %}">Главная</a> |
-    <a href="{% url 'post_list' %}">Блог</a> |
-    <a href="{% url 'about' %}">О проекте</a> |
-    <a href="#">Контакты</a>
-</nav>
+<header class="site-header">
+    <nav class="navbar navbar-expand-lg" data-bs-theme="dark" aria-label="Главная навигация">
+        <div class="container">
+            <a class="navbar-brand fw-semibold" href="{% url 'home' %}">Учебный блог</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+                    aria-controls="navbarMain" aria-expanded="false" aria-label="Открыть меню">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'post_list' %}">Посты</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">О сайте</a></li>
+                    {% if user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'post_create' %}">Новый пост</a></li>
+                    {% endif %}
+                </ul>
+                <ul class="navbar-nav align-items-lg-center gap-lg-3">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-2" href="{% url 'profile' %}">
+                                <img class="nav-avatar rounded-circle object-fit-cover" src="{% if user.profile %}{{ user.profile.avatar_url }}{% else %}{{ MEDIA_URL }}avatars/default_avatar.png{% endif %}" alt="">
+                                <span>Мой профиль <small class="d-block">{{ user.username }}</small></span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <form method="post" action="{% url 'logout' %}" class="my-2 my-lg-0">
+                                {% csrf_token %}
+                                <button class="btn btn-outline-light btn-sm" type="submit">Выйти</button>
+                            </form>
+                        </li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Вход</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'signup' %}">Регистрация</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

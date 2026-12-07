@@ -1,19 +1,20 @@
 {% extends "blog/base.html" %}
 
 {% block title %}Удаление поста{% endblock %}
-
 {% block content %}
-    <h2>Удалить пост?</h2>
-
-    <p>Вы действительно хотите удалить пост
-       <strong>"{{ post.title }}"</strong>?
-       Это действие нельзя отменить.</p>
-
-    <form method="post">
-        {% csrf_token %}
-        <button type="submit" style="background-color: #460203; color: white; padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer;">
-            Да, удалить
-        </button>
-        <a href="{% url 'post_detail' slug=post.slug %}" style="margin-left: 15px;">Отмена</a>
-    </form>
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <section class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-3">Удалить пост?</h1>
+                <p>Пост «{{ post.title }}» будет удалён.</p>
+                <form method="post" class="d-flex gap-2">
+                    {% csrf_token %}
+                    <button class="btn btn-danger" type="submit">Да, удалить</button>
+                    <a class="btn btn-outline-secondary" href="{{ post.get_absolute_url }}">Отмена</a>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
 {% endblock %}

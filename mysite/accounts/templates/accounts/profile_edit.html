@@ -1,20 +1,27 @@
 {% extends "blog/base.html" %}
 
 {% block title %}Редактирование профиля{% endblock %}
-
 {% block content %}
-    <h2>Редактирование профиля</h2>
-    <form method="post" enctype="multipart/form-data" class="profile-form">
-        {% csrf_token %}
-        <fieldset>
-            <legend>Данные пользователя</legend>
-            {{ u_form.as_p }}
-        </fieldset>
-        <fieldset>
-            <legend>Профиль</legend>
-            {{ p_form.as_p }}
-        </fieldset>
-        <button type="submit">Сохранить</button>
-    </form>
-    <p><a href="{% url 'profile' %}">Вернуться к профилю</a></p>
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <section class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4">Редактирование профиля</h1>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <fieldset class="mb-4">
+                        <legend class="h5">Данные пользователя</legend>
+                        {% include "blog/_fields.html" with form=u_form %}
+                    </fieldset>
+                    <fieldset class="mb-4">
+                        <legend class="h5">Профиль</legend>
+                        {% include "blog/_fields.html" with form=p_form %}
+                    </fieldset>
+                    <button class="btn btn-primary" type="submit">Сохранить</button>
+                    <a class="btn btn-outline-secondary" href="{% url 'profile' %}">Отмена</a>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
 {% endblock %}

@@ -15,7 +15,7 @@ def home(request):
 
 def post_list(request):
     query = request.GET.get("q", "").strip()
-    posts_qs = Post.objects.filter(is_published=True).order_by("-created_at")
+    posts_qs = Post.objects.filter(is_published=True).select_related("author").order_by("-created_at")
 
     if query:
         #ищем по заголовку или тексту
@@ -31,6 +31,7 @@ def post_list(request):
     context = {
         "posts": page_obj,
         "page_obj": page_obj,
+        "page_numbers": paginator.get_elided_page_range(page_obj.number),
         "query": query,
     }
     return render(request, "blog/post_list.html", context)

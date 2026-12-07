@@ -1,4 +1,7 @@
-<footer>
-    <p>Автор: Игнатушин Владимир Романович, группа ДЭ 24-24</p>
-    <p>&copy; 2025, учебный проект по Django</p>
+<footer class="bg-body border-top py-4 text-center text-body-secondary small">
+    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2">
+        <span>&copy; {% now "Y" %} Учебный блог по Django</span>
+        <span>Игнатушин Владимир Романович, группа ДЭ 24-24</span>
+        <a href="{% url 'about' %}">О сайте</a>
+    </div>
 </footer>

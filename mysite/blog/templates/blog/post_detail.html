@@ -1,71 +1,67 @@
 {% extends "blog/base.html" %}
 
-{% block title %}{{ post.title }} — Блог{% endblock %}
-
+{% block title %}{{ post.title }}{% endblock %}
 {% block content %}
-    <h2>{{ post.title }}</h2>
-
-    <p>
-        <small>Создано: {{ post.created_at|date:"d.m.Y H:i" }}</small>
-        <br><small>Автор: {{ post.author.username|default:post.legacy_author|default:"(аноним)" }}</small>
-        {% if not post.is_published %}<br><small>Черновик</small>{% endif %}
-        {% if post.updated_at and post.updated_at != post.created_at %}
-            <br><small>Обновлено: {{ post.updated_at|date:"d.m.Y H:i" }}</small>
+<div class="row justify-content-center">
+    <div class="col-lg-9">
+        <a class="d-inline-block mb-3" href="{% url 'post_list' %}">← К списку постов</a>
+        <article class="card post-card shadow-sm mb-4">
+            <div class="card-body p-4">
+                {% if not post.is_published %}<span class="badge text-bg-secondary mb-2">Черновик</span>{% endif %}
+                <h1 class="h2">{{ post.title }}</h1>
+                <p class="small text-body-secondary mb-3">
+                    {{ post.author.username|default:post.legacy_author|default:"Аноним" }} · {{ post.created_at|date:"d.m.Y H:i" }}
+                    {% if post.updated_at != post.created_at %}<br>Обновлено: {{ post.updated_at|date:"d.m.Y H:i" }}{% endif %}
+                </p>
+                <div class="text-break">{{ post.body|linebreaks }}</div>
+                {% if user.is_authenticated %}
+                    {% if user == post.author or user.is_staff %}
+                        <div class="d-flex flex-wrap gap-2">
+                            <a class="btn btn-sm btn-outline-primary" href="{% url 'post_edit' slug=post.slug %}">Редактировать</a>
+                            <a class="btn btn-sm btn-outline-danger" href="{% url 'post_delete' slug=post.slug %}">Удалить</a>
+                        </div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </article>
+        <section class="mb-4">
+            <h2 class="h4 mb-3">Комментарии ({{ comments.count }})</h2>
+            <ul class="list-group shadow-sm">
+                {% for comment in comments %}
+                    <li class="list-group-item px-4 py-3">
+                        <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+                            <strong>{{ comment.author.username|default:comment.legacy_author|default:"Гость" }}</strong>
+                            <small class="text-body-secondary">{{ comment.created_at|date:"d.m.Y H:i" }}</small>
+                        </div>
+                        <div class="text-break">{{ comment.text|linebreaksbr }}</div>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item text-body-secondary">Пока нет комментариев.</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% if user.is_authenticated %}
+            <section class="card shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h2 class="h5 mb-3">Оставить комментарий</h2>
+                    <form method="post">
+                        {% csrf_token %}
+                        {% include "blog/_fields.html" %}
+                        <button class="btn btn-primary" type="submit">Отправить</button>
+                    </form>
+                </div>
+            </section>
+        {% else %}
+            <p class="alert alert-light border"><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Войдите</a>, чтобы оставить комментарий.</p>
         {% endif %}
-    </p>
-
-    <p>{{ post.body }}</p>
-
-
-    <hr>
-    <h3>Комментарии ({{ comments.count }})</h3>
-    
-    {% if comments %}
-        <ul>
-            {% for comment in comments %}
-                <li>
-                    <strong>{{ comment.author.username|default:comment.legacy_author|default:"Гость" }}</strong>,
-                    <small>{{ comment.created_at|date:"d.m.Y H:i" }}</small><br>
-                    {{ comment.text }}
-                </li>
-            {% endfor %}
-        </ul>
-    {% else %}
-        <p>Пока нет комментариев. Будьте первым!</p>
-    {% endif %}
-
-    <hr>
-    <h3>Оставить комментарий</h3>
-    {% if request.user.is_authenticated %}
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Отправить</button>
-    </form>
-    {% else %}
-        <p><a href="{% url 'login' %}?next={{ request.path|urlencode }}">Войдите</a>, чтобы оставить комментарий.</p>
-    {% endif %}
-
-
-    
-    {% if similar %}
-        <hr>
-        <h3>Похожие посты</h3>
-        <ul>
-            {% for p in similar %}
-                <li><a href="{% url 'post_detail' slug=p.slug %}">{{ p.title }}</a></li>
-            {% endfor %}
-        </ul>
-    {% endif %}
-
-
-    <p>
-        <a href="{% url 'post_list' %}">← К списку постов</a>
-        {% if request.user.is_authenticated %}
-        {% if request.user == post.author or request.user.is_staff %} |
-        <a href="{% url 'post_edit' slug=post.slug %}">Редактировать</a> |
-        <a href="{% url 'post_delete' slug=post.slug %}" style="color: #b00;">Удалить</a>
+        {% if similar %}
+            <section>
+                <h2 class="h5">Похожие посты</h2>
+                <div class="list-group">
+                    {% for p in similar %}<a class="list-group-item list-group-item-action" href="{{ p.get_absolute_url }}">{{ p.title }}</a>{% endfor %}
+                </div>
+            </section>
         {% endif %}
-        {% endif %}
-    </p>
+    </div>
+</div>
 {% endblock %}

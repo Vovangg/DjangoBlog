@@ -1,0 +1,19 @@
+{% load blog_forms %}
+{{ form.non_field_errors }}
+{% for field in form.hidden_fields %}{{ field }}{% endfor %}
+{% for field in form.visible_fields %}
+    {% if field.widget_type == "checkbox" %}
+        <div class="form-check mb-3">
+            {% bootstrap_widget field "form-check-input" %}
+            <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field.errors }}
+        </div>
+    {% else %}
+        <div class="mb-3">
+            <label class="form-label fw-medium" for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {% bootstrap_widget field "form-control" %}
+            {% if field.help_text %}<div class="form-text" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}
+            {{ field.errors }}
+        </div>
+    {% endif %}
+{% endfor %}

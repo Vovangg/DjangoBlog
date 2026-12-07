@@ -1,3 +1,4 @@
+from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
@@ -39,6 +40,7 @@ def profile_edit(request):
             with transaction.atomic():
                 u_form.save()
                 p_form.save()
+            messages.success(request, "Профиль сохранён.")
             return redirect("profile")
     else:
         u_form = UserUpdateForm(instance=request.user)

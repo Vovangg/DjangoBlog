@@ -1,18 +1,20 @@
 {% extends "blog/base.html" %}
 
 {% block title %}Редактирование поста{% endblock %}
-
 {% block content %}
-    <h2>Редактировать пост: "{{ post.title }}"</h2>
-
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Сохранить изменения</button>
-    </form>
-
-    <p>
-        <a href="{% url 'post_detail' slug=post.slug %}">← Вернуться к посту</a> |
-        <a href="{% url 'post_list' %}">К списку постов</a>
-    </p>
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <section class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4">Редактирование поста</h1>
+                <form method="post">
+                    {% csrf_token %}
+                    {% include "blog/_fields.html" %}
+                    <button class="btn btn-primary" type="submit">Сохранить изменения</button>
+                </form>
+                <p class="mt-3 mb-0"><a href="{{ post.get_absolute_url }}">Вернуться к посту</a></p>
+            </div>
+        </section>
+    </div>
+</div>
 {% endblock %}

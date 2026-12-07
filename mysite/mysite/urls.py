@@ -19,21 +19,12 @@ from django.contrib import admin
 from django.conf import settings
 from django.conf.urls.static import static
 from django.urls import include, path
-from blog.views import (
-    home, post_list, about, post_detail, post_create, post_edit, post_delete
-)
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('django.contrib.auth.urls')),
     path('accounts/', include('accounts.urls')),
-    path('', home, name='home'),
-    path('blog/', post_list, name='post_list'),
-    path('about/', about, name='about'),
-    path('blog/create/', post_create, name='post_create'),
-    path('blog/<slug:slug>/edit/', post_edit, name='post_edit'),
-    path('blog/<slug:slug>/delete/', post_delete, name='post_delete'),
-    path('blog/<slug:slug>/', post_detail, name='post_detail'),
+    path('', include('blog.urls')),
 ]
 
 if settings.DEBUG:

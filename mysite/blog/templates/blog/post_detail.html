@@ -1,10 +1,11 @@
 {% extends "blog/base.html" %}
 
 {% block title %}{{ post.title }}{% endblock %}
+{% block extra_head %}<link rel="canonical" href="{{ canonical_url }}">{% endblock %}
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-lg-9">
-        <a class="d-inline-block mb-3" href="{% url 'post_list' %}">← К списку постов</a>
+        <a class="d-inline-block mb-3" href="{% url 'blog:post_list' %}">← К списку постов</a>
         <article class="card post-card shadow-sm mb-4">
             <div class="card-body p-4">
                 {% if not post.is_published %}<span class="badge text-bg-secondary mb-2">Черновик</span>{% endif %}
@@ -17,8 +18,8 @@
                 {% if user.is_authenticated %}
                     {% if user == post.author or user.is_staff %}
                         <div class="d-flex flex-wrap gap-2">
-                            <a class="btn btn-sm btn-outline-primary" href="{% url 'post_edit' slug=post.slug %}">Редактировать</a>
-                            <a class="btn btn-sm btn-outline-danger" href="{% url 'post_delete' slug=post.slug %}">Удалить</a>
+                            <a class="btn btn-sm btn-outline-primary" href="{{ post.get_edit_url }}">Редактировать</a>
+                            <a class="btn btn-sm btn-outline-danger" href="{{ post.get_delete_url }}">Удалить</a>
                         </div>
                     {% endif %}
                 {% endif %}
